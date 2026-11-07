@@ -987,6 +987,41 @@ def test_book_style_configuration_is_applied_by_builders(tmp_path, builder):
         assert "“8” points to “13” through the “next” relationship." in (out / "index.txt").read_text()
 
 
+@pytest.mark.skipif(shutil.which("dot") is None, reason="Graphviz dot is required")
+@pytest.mark.parametrize("builder", ["html", "latex", "text"])
+def test_plaintext_expression_nodes_across_builders(tmp_path, builder):
+    config = ('tb_graph_styles = {"expression": {"shape": "plaintext", '
+              '"font": "serif", "font-size": 18, "connectors": "straight", '
+              '"arrows": "none"}}\n')
+    source = "Expression tree\n===============\n\n" + graph_source(
+        "projection['π title'] -> join['⋈']\n"
+        "join -> authors['authors']\njoin -> books['books']",
+        "   :style: expression")
+    out, _ = build_sphinx(tmp_path, builder, source, config=config)
+    if builder == "html":
+        graph = BeautifulSoup((out / "index.html").read_text(), "html.parser").find("tb-graph")
+        svg = ET.parse(out / graph.find("img")["src"]).getroot()
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        groups = svg.findall('.//s:g[@class="node"]', ns)
+        assert len(groups) == 4
+        assert [group.find("s:text", ns).text for group in groups] == [
+            "π title", "⋈", "authors", "books"]
+        for group in groups:
+            assert {element.tag.rsplit("}", 1)[-1] for element in group} == {"title", "text"}
+            assert group.find("s:text", ns).get("font-size") == "18.00"
+        edges = svg.findall('.//s:g[@class="edge"]', ns)
+        assert len(edges) == 3
+        assert all(edge.find("s:polygon", ns) is None for edge in edges)
+        assert "Text description" in graph.get_text()
+    elif builder == "latex":
+        assert next(out.glob("tb-graph-*.pdf")).read_bytes().startswith(b"%PDF-")
+        assert "sphinxincludegraphics" in next(out.glob("*.tex")).read_text()
+    else:
+        result = (out / "index.txt").read_text()
+        assert '“π title” points to “⋈”.' in result
+        assert '“authors” and “books”' in result
+
+
 def test_tree_description_explains_values_roots_children_leaves_and_highlights():
     node = next(parse_rst(graph_source(
         "root[8] -left-> child[3]\nroot -right-> other[12]\nchild -right-> added[6]",

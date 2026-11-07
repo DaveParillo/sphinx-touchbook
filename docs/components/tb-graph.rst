@@ -177,6 +177,10 @@ For example:
    tb_graph_styles = {
        "list": {"fill": "#e0f2fe", "font-size": 14},
        "plain-list": {"base": "list", "fill": None},
+       "expression": {
+           "shape": "plaintext", "font": "serif", "font-size": 18,
+           "connectors": "straight", "arrows": "none",
+       },
        "vertical-array": {"base": "array", "orientation": "vertical"},
        "tree": {
            "fill": "#dcfce7", "highlight-fill": "#fde68a",
@@ -200,7 +204,8 @@ the configured built-in base. Unknown style names and settings are errors.
    * - ``orientation``
      - ``horizontal`` or ``vertical``. Does not affect ``ring`` layout.
    * - ``shape``
-     - ``box``, ``rectangle``, ``circle``, or ``ellipse``.
+     - ``box``, ``rectangle``, ``circle``, ``ellipse``, or ``plaintext``.
+       ``plaintext`` displays the value without a node border or fill.
    * - ``fill``
      - Color name or ``#rrggbb``; ``None`` leaves nodes unfilled.
    * - ``highlight-fill``

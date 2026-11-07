@@ -29,7 +29,7 @@ DEFAULT_GRAPH_STYLES = {
 }
 CHOICES = {
     "orientation": ("horizontal", "vertical"),
-    "shape": ("box", "rectangle", "circle", "ellipse"),
+    "shape": ("box", "rectangle", "circle", "ellipse", "plaintext"),
     "connectors": ("straight", "curved"),
     "arrows": ("normal", "vee", "none"),
 }
