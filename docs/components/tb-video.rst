@@ -30,6 +30,9 @@ The general format of the ``tb-video`` directive is:
 The directive argument is required and provides the video URL or local file
 path.
 
+Ogg Theora/Vorbis playback depends on browser codec support. If the browser
+cannot play the file, HTML shows a message with a direct file link.
+
 Options
 -------
 
@@ -108,26 +111,7 @@ remain available in non-HTML output.
 Examples
 --------
 
-Example 1: Local Ogg Vorbis video with inline playback
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Ogg Theora/Vorbis playback depends on browser codec support. If the browser
-cannot play the file, HTML shows a message with a direct file link.
-
-.. tb-group::
-   :name: video-ex1-tabs
-
-   .. tb-tab:: Source
-
-      .. code-block:: rst
-
-         .. tb-video:: _static/wilms-tumor-ct-scan.ogv
-
-   .. tb-tab:: Rendered
-
-      .. tb-video:: _static/wilms-tumor-ct-scan.ogv
-
-Example 2: Local WebM video with inline playback
+Example 1: Local WebM video with inline playback
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. tb-group::
@@ -145,17 +129,7 @@ Example 2: Local WebM video with inline playback
             `Two Drs Homestead, CC BY 3.0 <https://creativecommons.org/licenses/by/3.0>`__,
             via Wikimedia Commons.
 
-   .. tb-tab:: Rendered
-
-      .. tb-video:: _static/Baby_Chick_Hatching.webm
-         :width: 270
-         :height: 480
-         :thumbnail: _static/Baby_Chick_Hatching.jpg
-
-         `Two Drs Homestead, CC BY 3.0 <https://creativecommons.org/licenses/by/3.0>`__,
-         via Wikimedia Commons.
-
-Example 3: Vimeo with inline playback
+Example 2: Vimeo with inline playback
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. tb-group::
@@ -175,7 +149,7 @@ Example 3: Vimeo with inline playback
 
          Jump to the end of the lecture for the review question.
 
-Example 4: Vimeo in a separate window
+Example 3: Vimeo in a separate window
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. tb-group::
@@ -197,7 +171,7 @@ Example 4: Vimeo in a separate window
 
          Jump to the end of the lecture for the review question.
 
-Example 5: YouTube opens externally
+Example 4: YouTube opens externally
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. tb-group::
